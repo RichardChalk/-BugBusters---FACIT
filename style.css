@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BUG 1 FIXED: It said "boddy" instead of "body", so the page styling did not apply. */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff4e6;
+  color: #222;
+}
+
+.hero {
+  height: 70vh;
+  background-image: url("https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1170&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #222;
+}
+
+.hero-content {
+  background-color: rgba(255, 140, 0, 0.85);
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+#hero-btn {
+  padding: 12px 25px;
+  border: none;
+  background-color: #b45309;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.container {
+  width: 90%;
+  margin: 40px auto;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background-color: #ffd8a8;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+  padding-bottom: 20px;
+}
+
+/* BUG 2 FIXED: It said ".card hover" instead of ".card:hover", so hover did not work. */
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 15px;
+}
+
+.price {
+  color: #cc5500;
+  font-size: 1.3rem;
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.card p {
+  margin: 15px;
+}
+
+.buy-btn {
+  margin-left: 15px;
+  padding: 10px 15px;
+  border: none;
+  background-color: #ff8800;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.buy-btn:hover {
+  background-color: #cc6d00;
+}
+
+@media (max-width: 900px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero {
+    /* BUG 3 FIXED: It said "50hv" instead of "50vh", so the mobile hero height was wrong. */
+    height: 50vh;
+  }
+}
